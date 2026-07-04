@@ -12,7 +12,7 @@ const About = () => {
         </div>
         <div className="about-image-wrap">
           <img
-            src="/images/mahek.jpg"
+            src="/images/mahek-about.png"
             alt="Profile"
             className="about-profile-img"
           />

@@ -32,22 +32,35 @@ export function setCharTimeline() {
   });
 
   if (window.innerWidth > 1024) {
-    // Desktop View Timelines: animate the DOM profile card container
+    gsap.set(".character-model", {
+      autoAlpha: 0,
+      x: "34%",
+      y: "-28%",
+      scale: 0.82,
+    });
+
     tl1
-      .fromTo(
-        ".character-model",
-        { x: "0%", y: "0%", scale: 1 },
-        { x: "22%", scale: 0.85, duration: 1 },
-        0
-      )
       .to(".landing-container", { opacity: 0, duration: 0.4 }, 0)
       .to(".landing-container", { y: "40%", duration: 0.8 }, 0)
-      .fromTo(".about-me", { y: "-50%" }, { y: "0%" }, 0);
+      .fromTo(".about-me", { y: "-34%" }, { y: "0%" }, 0)
+      .fromTo(
+        ".character-model",
+        { autoAlpha: 0, x: "34%", y: "-28%", scale: 0.82 },
+        {
+          autoAlpha: 1,
+          x: "34%",
+          y: "0%",
+          scale: 0.82,
+          duration: 1,
+          ease: "power2.out",
+        },
+        0.12
+      );
 
     tl2
       .to(
         ".character-model",
-        { x: "22%", scale: 0.8, y: "15%", duration: 6, ease: "power3.inOut" },
+        { x: "34%", scale: 0.78, y: "18%", duration: 6, ease: "power3.inOut" },
         0
       )
       .to(".about-section", { y: "30%", duration: 6 }, 0)

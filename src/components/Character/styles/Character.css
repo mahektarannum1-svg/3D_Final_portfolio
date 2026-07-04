@@ -1,10 +1,15 @@
+.character-container {
+  display: none;
+}
+
 .profile-image-wrapper {
-  width: 320px;
-  height: 400px;
+  width: clamp(280px, 22vw, 390px);
+  height: clamp(360px, 58vh, 540px);
   position: absolute;
-  top: 55%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  top: 50%;
+  left: auto;
+  right: clamp(7rem, 10vw, 13rem);
+  transform: translateY(-50%);
   border-radius: 24px;
   overflow: hidden;
   border: 1.5px solid rgba(94, 234, 212, 0.2);

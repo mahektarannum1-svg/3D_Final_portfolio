@@ -3,6 +3,7 @@ import { FiGithub, FiLinkedin, FiMail, FiSend } from "react-icons/fi";
 import { MdCopyright } from "react-icons/md";
 import { LampContainer } from "@/components/ui/lamp";
 import { motion } from "motion/react";
+import ContactGlobe from "./ContactGlobe";
 import "./styles/Contact.css";
 
 const Contact = () => {
@@ -55,6 +56,7 @@ const Contact = () => {
         <div className="contact-wrapper">
           {/* Left: Info & Socials */}
           <div className="contact-left">
+            <ContactGlobe />
             <div className="contact-info-list">
               <a
                 href="mailto:mahektarannum1@gmail.com"

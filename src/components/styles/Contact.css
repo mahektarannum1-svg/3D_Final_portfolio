@@ -52,17 +52,30 @@
 /* Two-column wrapper */
 .contact-wrapper {
   display: flex;
-  gap: 80px;
+  gap: clamp(64px, 7vw, 120px);
   align-items: center;
   width: 100%;
 }
 
 /* ── Left column ─────────────────────────────────────── */
 .contact-left {
-  flex: 1 1 0;
+  flex: 0.95 1 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 28px;
+  min-width: 0;
+}
+
+.contact-globe {
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  position: relative;
+  align-self: center;
+  filter: drop-shadow(0 0 36px rgba(94, 234, 212, 0.24));
+}
+
+.contact-globe canvas {
+  display: block;
 }
 
 /* Info list (email / LinkedIn / GitHub) */
@@ -114,7 +127,8 @@
 
 /* ── Right column: form ───────────────────────────────── */
 .contact-right {
-  flex: 1.2 1 0;
+  flex: 1.1 1 0;
+  min-width: min(100%, 420px);
 }
 
 .contact-form {
@@ -257,8 +271,18 @@
     gap: 48px;
     align-items: stretch;
   }
+  .contact-left {
+    align-items: center;
+  }
+  .contact-globe {
+    width: min(78vw, 360px);
+  }
+  .contact-info-list {
+    width: min(100%, 520px);
+  }
   .contact-right {
     width: 100%;
+    min-width: 0;
   }
   .contact-desc {
     max-width: 100%;

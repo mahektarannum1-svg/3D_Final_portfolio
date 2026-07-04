@@ -4,6 +4,8 @@
   margin: auto;
   position: relative;
   height: var(--vh);
+  min-height: 760px;
+  overflow: hidden;
 }
 
 .landing-container {
@@ -171,7 +173,7 @@
 .landing-intro {
   position: absolute;
   z-index: 9;
-  top: 12%;
+  top: 10%;
   left: 0;
 }
 
@@ -200,7 +202,7 @@
   position: absolute;
   right: 50%;
   transform: translateX(50%);
-  bottom: 40px;
+  bottom: 96px;
   top: inherit;
   z-index: 9;
 }
@@ -340,7 +342,7 @@ h2.landing-info-h2 {
   }
 
   .landing-intro {
-    top: 50%;
+    top: 43%;
     left: auto;
     right: 66%;
     transform: translate(0%, -50%);
@@ -348,7 +350,7 @@ h2.landing-info-h2 {
 
   .landing-info {
     bottom: auto;
-    top: 51%;
+    top: 44%;
     z-index: inherit;
     text-align: left;
     transform: translate(0%, -50%);
@@ -359,7 +361,7 @@ h2.landing-info-h2 {
 
 @media screen and (min-width: 1200px) {
   .landing-intro {
-    top: 50%;
+    top: 43%;
     left: auto;
     right: 70%;
     transform: translate(0%, -50%);
@@ -367,7 +369,7 @@ h2.landing-info-h2 {
 
   .landing-info {
     bottom: auto;
-    top: 51%;
+    top: 44%;
     z-index: inherit;
     text-align: left;
     transform: translate(0%, -50%);
