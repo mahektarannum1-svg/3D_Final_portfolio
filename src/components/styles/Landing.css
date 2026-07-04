@@ -231,6 +231,8 @@
 .landing-h2-info-1 {
   position: absolute;
   top: 0;
+  opacity: 0;
+  transform: translateY(40px);
 }
 
 h2.landing-info-h2 {
@@ -247,6 +249,8 @@ h2.landing-info-h2 {
 .landing-h2-2 {
   position: absolute;
   top: 0;
+  opacity: 0;
+  transform: translateY(40px);
 }
 
 .landing-info-h2::after {

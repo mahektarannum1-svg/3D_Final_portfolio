@@ -20,17 +20,32 @@ const Loading = ({ percent }: { percent: number }) => {
   }
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
+    if (isLoaded) {
+      setClicked(true);
+      setTimeout(() => {
+        try {
+          import("./utils/initialFX").then((module) => {
+            try {
+              if (module.initialFX) {
+                module.initialFX();
+              }
+            } catch (e) {
+              console.warn("initialFX error (non-fatal):", e);
+            } finally {
+              // Always ensure loading completes and body is visible
+              document.body.style.overflowY = "auto";
+              setIsLoading(false);
+            }
+          }).catch(() => {
+            document.body.style.overflowY = "auto";
+            setIsLoading(false);
+          });
+        } catch (e) {
+          document.body.style.overflowY = "auto";
           setIsLoading(false);
-        }, 900);
-      }
-    });
+        }
+      }, 900);
+    }
   }, [isLoaded]);
 
   function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
@@ -46,7 +61,7 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          AM
+          MT
         </a>
         <div className={`loaderGame ${clicked && "loader-out"}`}>
           <div className="loaderGame-container">

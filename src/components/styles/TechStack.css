@@ -1,0 +1,276 @@
+/* ─── TechStack Section ─────────────────────────────── */
+.techstack-section {
+  width: 100%;
+  padding: 100px 0 120px;
+  min-height: var(--vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.techstack-header {
+  padding-left: 5%;
+  margin-bottom: 56px;
+}
+
+.techstack-section h2 {
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  font-family: "Geist", sans-serif;
+  text-align: left;
+}
+
+.techstack-section h2 span {
+  font-weight: 200;
+  color: var(--accentColor);
+}
+
+.techstack-sub {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ── Container ───────────────────────────────────────── */
+.techstack-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  padding: 0 5%;
+  box-sizing: border-box;
+}
+
+/* ── Category Tabs ───────────────────────────────────── */
+.techstack-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding-bottom: 24px;
+}
+
+.techstack-tab {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 10px 22px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: "Geist", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-emoji {
+  font-size: 16px;
+}
+
+.techstack-tab:hover {
+  border-color: rgba(94, 234, 212, 0.45);
+  color: #fff;
+  background: rgba(94, 234, 212, 0.06);
+}
+
+.techstack-tab.active {
+  border-color: var(--accentColor);
+  color: #000;
+  background: var(--accentColor);
+  font-weight: 600;
+  box-shadow: 0 0 28px rgba(94, 234, 212, 0.3), 0 0 8px rgba(94, 234, 212, 0.2);
+}
+
+.techstack-tab.active .tab-emoji {
+  filter: none;
+}
+
+/* ── Skill Cards Grid ────────────────────────────────── */
+.techstack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  width: 100%;
+  animation: tsCardIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tsCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Individual Card ─────────────────────────────────── */
+.skill-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  cursor: default;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: var(--hover-color);
+  box-shadow:
+    0 20px 40px -15px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 30px -5px var(--hover-color);
+}
+
+/* Corner tick marks (sci-fi accent) */
+.sc-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--hover-color);
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover .sc-corner {
+  opacity: 0.6;
+}
+
+.sc-tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.sc-tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.sc-bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.sc-br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+/* Icon wrapper */
+.skill-icon-wrapper {
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+  filter: drop-shadow(0 0 0px transparent);
+}
+
+.skill-card:hover .skill-icon-wrapper {
+  transform: scale(1.15) rotate(-3deg);
+  filter: drop-shadow(0 0 10px var(--hover-color));
+}
+
+/* Text */
+.skill-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+
+.skill-info h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #eae5ec;
+  letter-spacing: 0.5px;
+}
+
+.skill-level {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.skill-level--advanced {
+  background: rgba(94, 234, 212, 0.12);
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+}
+
+.skill-level--intermediate {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* Glow overlay */
+.skill-card-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.skill-card:hover .skill-card-glow {
+  opacity: 1;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media screen and (max-width: 1200px) {
+  .techstack-container {
+    padding: 0 4%;
+  }
+  .techstack-header {
+    padding-left: 4%;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .techstack-section {
+    padding: 70px 0 80px;
+  }
+  .techstack-header {
+    padding-left: 3%;
+    margin-bottom: 36px;
+  }
+  .techstack-container {
+    padding: 0 3%;
+    gap: 28px;
+  }
+  .techstack-tab {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+  .techstack-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .skill-card {
+    padding: 22px 18px;
+  }
+  .skill-icon-wrapper {
+    font-size: 32px;
+  }
+  .skill-info h4 {
+    font-size: 14px;
+  }
+}

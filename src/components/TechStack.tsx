@@ -1,212 +1,134 @@
-import * as THREE from "three";
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
+import { useState } from "react";
 import {
-  BallCollider,
-  Physics,
-  RigidBody,
-  CylinderCollider,
-  RapierRigidBody,
-} from "@react-three/rapier";
+  FaJava,
+  FaPython,
+  FaJs,
+  FaHtml5,
+  FaCss3Alt,
+  FaGitAlt,
+  FaGithub,
+  FaDatabase,
+} from "react-icons/fa";
+import {
+  SiSpringboot,
+  SiHibernate,
+  SiMysql,
+  SiSpring,
+  SiPostman,
+  SiArduino,
+} from "react-icons/si";
+import { TbApi, TbBrandCpp } from "react-icons/tb";
+import "./styles/TechStack.css";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+const skillCategories = [
+  {
+    title: "Languages",
+    emoji: "⌨️",
+    skills: [
+      { name: "Java", icon: FaJava, color: "#f89820", level: "Advanced" },
+      { name: "Python", icon: FaPython, color: "#3776ab", level: "Intermediate" },
+      { name: "C Language", icon: TbBrandCpp, color: "#a8b9cc", level: "Intermediate" },
+      { name: "JavaScript", icon: FaJs, color: "#f7df1e", level: "Intermediate" },
+    ],
+  },
+  {
+    title: "Backend",
+    emoji: "⚙️",
+    skills: [
+      { name: "Spring Boot", icon: SiSpringboot, color: "#6db33f", level: "Advanced" },
+      { name: "Spring MVC", icon: SiSpring, color: "#6db33f", level: "Advanced" },
+      { name: "Hibernate ORM", icon: SiHibernate, color: "#b5a374", level: "Intermediate" },
+      { name: "REST APIs", icon: TbApi, color: "#5eead4", level: "Advanced" },
+    ],
+  },
+  {
+    title: "Databases & Tools",
+    emoji: "🗄️",
+    skills: [
+      { name: "MySQL", icon: SiMysql, color: "#4479a1", level: "Advanced" },
+      { name: "JDBC", icon: FaDatabase, color: "#f89820", level: "Advanced" },
+      { name: "Git", icon: FaGitAlt, color: "#f05032", level: "Advanced" },
+      { name: "GitHub", icon: FaGithub, color: "#c9d1d9", level: "Advanced" },
+      { name: "Postman", icon: SiPostman, color: "#ff6c37", level: "Intermediate" },
+    ],
+  },
+  {
+    title: "Frontend & IoT",
+    emoji: "🖥️",
+    skills: [
+      { name: "HTML5", icon: FaHtml5, color: "#e34f26", level: "Intermediate" },
+      { name: "CSS3", icon: FaCss3Alt, color: "#1572b6", level: "Intermediate" },
+      { name: "JavaScript", icon: FaJs, color: "#f7df1e", level: "Intermediate" },
+      { name: "Arduino IoT", icon: SiArduino, color: "#00979d", level: "Intermediate" },
+    ],
+  },
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
-
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
-
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
-
-type SphereProps = {
-  vec?: THREE.Vector3;
-  scale: number;
-  r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
-  isActive: boolean;
-};
-
-function SphereGeo({
-  vec = new THREE.Vector3(),
-  scale,
-  r = THREE.MathUtils.randFloatSpread,
-  material,
-  isActive,
-}: SphereProps) {
-  const api = useRef<RapierRigidBody | null>(null);
-
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
-
-    api.current?.applyImpulse(impulse, true);
-  });
-
-  return (
-    <RigidBody
-      linearDamping={0.75}
-      angularDamping={0.15}
-      friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
-      ref={api}
-      colliders={false}
-    >
-      <BallCollider args={[scale]} />
-      <CylinderCollider
-        rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, 1.2 * scale]}
-        args={[0.15 * scale, 0.275 * scale]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        scale={scale}
-        geometry={sphereGeometry}
-        material={material}
-        rotation={[0.3, 1, 1]}
-      />
-    </RigidBody>
-  );
-}
-
-type PointerProps = {
-  vec?: THREE.Vector3;
-  isActive: boolean;
-};
-
-function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
-  const ref = useRef<RapierRigidBody>(null);
-
-  useFrame(({ pointer, viewport }) => {
-    if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
-    );
-    ref.current?.setNextKinematicTranslation(targetVec);
-  });
-
-  return (
-    <RigidBody
-      position={[100, 100, 100]}
-      type="kinematicPosition"
-      colliders={false}
-      ref={ref}
-    >
-      <BallCollider args={[2]} />
-    </RigidBody>
-  );
-}
 
 const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
-  }, []);
+  const [activeCategory, setActiveCategory] = useState(0);
 
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <div className="techstack-section section-container" id="skills">
+      <div className="techstack-header">
+        <h2>My <span>Tech Stack</span></h2>
+        <p className="techstack-sub">Tools &amp; technologies I work with</p>
+      </div>
 
-      <Canvas
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-      >
-        <ambientLight intensity={1} />
-        <spotLight
-          position={[20, 20, 25]}
-          penumbra={1}
-          angle={0.2}
-          color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
-        />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
-            <SphereGeo
-              key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
-              isActive={isActive}
-            />
+      <div className="techstack-container">
+        {/* Category Tabs */}
+        <div className="techstack-tabs" data-cursor="disable">
+          {skillCategories.map((cat, idx) => (
+            <button
+              key={idx}
+              className={`techstack-tab ${idx === activeCategory ? "active" : ""}`}
+              onClick={() => setActiveCategory(idx)}
+            >
+              <span className="tab-emoji">{cat.emoji}</span>
+              {cat.title}
+            </button>
           ))}
-        </Physics>
-        <Environment
-          files="/models/char_enviorment.hdr"
-          environmentIntensity={0.5}
-          environmentRotation={[0, 4, 2]}
-        />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
-      </Canvas>
+        </div>
+
+        {/* Skills Cards Grid */}
+        <div className="techstack-grid" key={activeCategory}>
+          {skillCategories[activeCategory].skills.map((skill, idx) => {
+            const Icon = skill.icon;
+            return (
+              <div
+                className="skill-card"
+                key={idx}
+                style={{ "--hover-color": skill.color } as React.CSSProperties}
+              >
+                {/* Corner accents */}
+                <span className="sc-corner sc-tl" />
+                <span className="sc-corner sc-tr" />
+                <span className="sc-corner sc-bl" />
+                <span className="sc-corner sc-br" />
+
+                <div className="skill-icon-wrapper" style={{ color: skill.color }}>
+                  <Icon className="skill-icon" />
+                </div>
+                <div className="skill-info">
+                  <h4>{skill.name}</h4>
+                  <span
+                    className={`skill-level skill-level--${skill.level.toLowerCase()}`}
+                  >
+                    {skill.level}
+                  </span>
+                </div>
+
+                {/* Radial glow on hover */}
+                <div
+                  className="skill-card-glow"
+                  style={{
+                    background: `radial-gradient(circle at 30% 40%, ${skill.color}22 0%, transparent 70%)`,
+                  }}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 };

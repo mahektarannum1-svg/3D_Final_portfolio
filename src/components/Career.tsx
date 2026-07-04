@@ -5,8 +5,8 @@ const Career = () => {
     <div className="career-section section-container">
       <div className="career-container">
         <h2>
-          My career <span>&</span>
-          <br /> experience
+          My Education <span>&</span>
+          <br /> Experience
         </h2>
         <div className="career-info">
           <div className="career-timeline">
@@ -15,58 +15,49 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Co-Founder</h4>
-                <h5>CallHQ.ai</h5>
+                <h4>Java Developer Intern</h4>
+                <h5>DheeCodingLab · Bengaluru</h5>
               </div>
-              <h3>NOW</h3>
+              <h3>2026</h3>
             </div>
             <p>
-              Building CallHQ.ai, a voice AI platform for
-              automating customer calls, support, and conversions.
+              Worked on Java-based application development and backend functionalities. Gained hands-on experience in software development workflows, debugging, OOP system design, and database queries.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Adobe</h4>
-                <h5>6+ years · Noida</h5>
+                <h4>B.Tech in ECE</h4>
+                <h5>Poojya Doddappa Appa College of Engineering</h5>
               </div>
-              <h3>2017–24</h3>
+              <h3>2022–26</h3>
             </div>
             <p>
-              Senior Lead Software Engineer (Feb 2024 – May 2024). Lead Software
-              Engineer (Feb 2021 – Feb 2024). Software Engineer II (Dec 2017 –
-              Feb 2021): internationalization, globalization, and localization for
-              Adobe Technical Communication Suite; functional and linguistic testing
-              strategy; in-house tooling; collaboration with product and engineering
-              for high-quality localized releases.
+              Bachelor of Technology in Electronics and Communication Engineering. Built a strong foundation in logic design, computer networks, microprocessor interfacing, and software engineering. Graduating in 2026 with a **CGPA of 8.4 / 10**.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Consultant</h4>
-                <h5>Genpact Headstrong </h5>
+                <h4>IBM Java Developer</h4>
+                <h5>Professional Certificate · Coursera</h5>
               </div>
-              <h3>2016–17</h3>
+              <h3>2025</h3>
             </div>
             <p>
-              Sep 2016 – Nov 2017. Developed and maintained WCF services consumed
-              by the UI; deployment support across environments; NUnit tests and
-              coverage; bug fixes from QA and users; database work.
+              Rigorous professional training in advanced Java programming, OOP principles, data structures, exception handling, multithreading, and JDBC database connectivity.
             </p>
           </div>
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Sf Engineer</h4>
-                <h5>Infogain</h5>
+                <h4>NPTEL Certifications</h4>
+                <h5>IIT Kharagpur / IIT Madras</h5>
               </div>
-              <h3>2013-16</h3>
+              <h3>2024–25</h3>
             </div>
             <p>
-              Software engineering across enterprise projects, contributing to
-              design, development, and delivery of business applications.
+              Successfully completed certifications in **Design and Implementation of Human-Computer Interface** (HCI design methodologies) and **Introduction to Industry 4.0 and Industrial Internet of Things (IIoT)**.
             </p>
           </div>
         </div>

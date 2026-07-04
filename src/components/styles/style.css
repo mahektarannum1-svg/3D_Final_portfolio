@@ -18,3 +18,18 @@
   transform: translateY(-100%);
   color: var(--accentColor);
 }
+
+/* Fallback: ensure page content is always scrollable and visible
+   even if GSAP ScrollSmoother fails to initialize */
+#smooth-wrapper {
+  overflow-y: auto !important;
+  height: auto !important;
+}
+#smooth-content {
+  overflow: visible !important;
+  transform: none !important;
+  will-change: auto !important;
+}
+body {
+  overflow-y: auto !important;
+}

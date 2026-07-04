@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+@import "tailwindcss";
 
 :root {
   font-family: "Geist", sans-serif;
@@ -34,7 +35,7 @@ h6 {
 }
 
 body {
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 a {

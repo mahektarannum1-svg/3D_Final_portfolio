@@ -5,32 +5,25 @@ import { MdArrowBack, MdArrowForward } from "react-icons/md";
 
 const projects = [
   {
-    title: "CallHQ",
-    category: "Voice AI Calling Platform",
-    tools: "Voice AI, Calling Automation, CRM Integrations",
-    image: "/images/callhq.png",
-    link: "https://callhq.ai",
+    title: "MediSlot",
+    category: "Smart Doctor Appointment Booking System",
+    tools: "Java, Spring Boot, MySQL, HTML, CSS, JavaScript, Secure Sessions, Role-Based Access Control, Slot Management Matrix",
+    image: "/images/medislot.png",
+    link: "#",
   },
   {
-    title: "Whatsapp Automation",
-    category: "WABA Application",
-    tools: "WhatsApp Business API, Workflow Automation, Notifications",
-    image: "/images/whatsapp.png",
-    link: "https://whatsapp.callhq.ai",
+    title: "Automatic Medicine Reminder",
+    category: "IoT-Based Healthcare & Alerts",
+    tools: "Arduino, Embedded C, Sensors, Real-Time Scheduled Alerts, Custom Alert Telemetry",
+    image: "/images/medicine_reminder.png",
+    link: "#",
   },
   {
-    title: "Broki",
-    category: "Real Estate Platform for FnB Industry",
-    tools: "Property Discovery, Lead Management, Marketplace Workflows",
-    image: "/images/broki.png",
-    link: "https://broki.in",
-  },
-  {
-    title: "Orrdr.com",
-    category: "Ecommerce Platform and Mobile App",
-    tools: "Ecommerce, Mobile Experience, Order Management",
-    image: "/images/orrdr.png",
-    link: "https://orrdr.com",
+    title: "Smart Movable Road Divider",
+    category: "IoT Traffic Management & Ambulance Clearance",
+    tools: "IoT Microcontrollers, GPS Integration, Real-Time Sensor Telemetry, Solar-Charged Actuators",
+    image: "/images/road_divider.png",
+    link: "#",
   },
 ];
 
@@ -64,7 +57,7 @@ const Work = () => {
     <div className="work-section" id="work">
       <div className="work-container section-container">
         <h2>
-          My <span>Work</span>
+          Featured <span>Projects</span>
         </h2>
 
         <div className="carousel-wrapper">
@@ -107,7 +100,7 @@ const Work = () => {
                           {project.category}
                         </p>
                         <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
+                          <span className="tools-label">Tech Stack & Features</span>
                           <p>{project.tools}</p>
                         </div>
                       </div>
@@ -130,8 +123,9 @@ const Work = () => {
             {projects.map((_, index) => (
               <button
                 key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
+                className={`carousel-dot ${
+                  index === currentIndex ? "carousel-dot-active" : ""
+                }`}
                 onClick={() => goToSlide(index)}
                 aria-label={`Go to project ${index + 1}`}
                 data-cursor="disable"
